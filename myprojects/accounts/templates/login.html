@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        .errorlist { color: red; list-style: none; padding: 0; }
+        #success { color: green; font-size: 18px; margin-top: 20px; }
+        .field { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<h2>Login</h2>
+
+{% if success_email %}
+    <div id="success">
+        Thank you for logging in! Your email: <b>{{ success_email }}</b>
+    </div>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="field">
+        {{ form.email.label_tag }}<br>
+        {{ form.email }} 
+        {{ form.email.errors }}
+    </div>
+
+    <div class="field">
+        {{ form.password.label_tag }}<br>
+        {{ form.password }}
+        {{ form.password.errors }}
+    </div>
+
+    <button type="submit">Login</button>
+</form>
+
+</body>
+</html>
